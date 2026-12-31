@@ -64,6 +64,8 @@ popd
 
 # Use system flags for all products
 sed -e 's,^\s*SET(CMAKE_BUILD_TYPE "Release"),# &,' -i cmake/ETLCommon.cmake
+# System Lua is 5.5. Upstream still requires 5.4 exactly.
+sed -i 's/find_package(Lua 5.4 EXACT REQUIRED)/find_package(Lua 5.5 EXACT REQUIRED)/' cmake/ETLSetupFeatures.cmake
 
 %build
 %cmake \
